@@ -1,9 +1,12 @@
+import os
+
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 
 app = Flask(__name__)
 
-DB_path = "C:\\Users\\beza\\Desktop\\CRUD\\example.db"
+# Keep the database next to this file so the app runs on any computer
+DB_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "example.db")
 
 # Database setup
 def init_db():
