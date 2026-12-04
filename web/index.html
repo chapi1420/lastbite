@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LastBite · Food deals before the date, Addis Ababa</title>
+  <meta name="description" content="Discounted food near its expiry date from grocers across Addis Ababa. Save money, waste less." />
+  <meta name="theme-color" content="#f7f2e8" />
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span id="logo"></span>LastBite</a>
+    <nav class="nav">
+      <a href="./" class="on">Deals</a>
+      <a href="owner.html">For stores</a>
+    </nav>
+    <div class="right"><span id="demo-flag" class="demo-flag" hidden>Demo data</span><span class="faint">Addis Ababa</span></div>
+  </header>
+
+  <section class="intro">
+    <div>
+      <h1>Good food, <em>last call.</em></h1>
+      <p>Grocers mark down food as its date gets close. Find it nearby, pay less, and keep it out of the bin.</p>
+    </div>
+    <div class="figures">
+      <div><b id="f-deals" class="num">–</b><span>deals right now</span></div>
+      <div><b id="f-stores" class="num">–</b><span>stores</span></div>
+      <div><b id="f-saved" class="num">–</b><span>ETB saved by shoppers</span></div>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <div class="where">
+      <select id="area" class="input" aria-label="Your area"></select>
+      <button id="locate" class="btn" title="Use my location">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7" /></svg>
+        Near me
+      </button>
+    </div>
+    <label class="range">Within <input id="km" type="range" min="1" max="15" value="6" /> <span id="km-val" class="num">6 km</span></label>
+    <div id="cats" class="chips" role="group" aria-label="Category"></div>
+  </section>
+
+  <main class="market">
+    <section class="list">
+      <div class="list-head">
+        <div class="head-left"><h2 id="count">Deals</h2>
+        <span id="store-filter" class="store-filter" hidden><span></span><button aria-label="Show all stores">×</button></span></div>
+        <label class="sort">Sort
+          <select id="sort" class="input">
+            <option value="distance">Nearest</option>
+            <option value="discount">Biggest discount</option>
+            <option value="soonest">Expiring soonest</option>
+            <option value="price">Lowest price</option>
+          </select>
+        </label>
+      </div>
+      <div id="deals" class="deals"></div>
+    </section>
+    <aside class="map-col"><div id="map" aria-label="Map of stores"></div></aside>
+  </main>
+
+  <footer class="note">
+    <span><b>Never past the date.</b> Items leave this list the moment they expire.</span>
+    <span><b>Prices are set by the stores</b>, following a schedule per food type: bread is marked down over its last two days, pasta over its last month.</span>
+    <span><b>Run a shop?</b> <a href="owner.html">Track your dates and list deals</a>.</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/deals.js"></script>
+</body>
+</html>

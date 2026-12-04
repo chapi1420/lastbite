@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LastBite for stores</title>
+  <meta name="theme-color" content="#f7f2e8" />
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span id="logo"></span>LastBite</a>
+    <nav class="nav">
+      <a href="./">Deals</a>
+      <a href="owner.html" class="on">For stores</a>
+    </nav>
+    <div class="right">
+      <span id="demo-flag" class="demo-flag" hidden>Demo · changes stay in this tab</span>
+      <button id="signout" class="btn small" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <section id="signin" class="signin" hidden>
+    <form id="signin-form">
+      <h1>Store sign in</h1>
+      <p>See what expires next, and move it before it's waste.</p>
+      <label class="field">Email <input name="email" type="email" autocomplete="username" required /></label>
+      <label class="field">Password <input name="password" type="password" autocomplete="current-password" required /></label>
+      <p id="signin-error" class="error"></p>
+      <button class="btn primary" type="submit">Sign in</button>
+      <button id="use-demo" class="btn" type="button">Use the demo store</button>
+      <p class="hint">Demo: <code>bole@lastbite.demo</code> · <code>lastbite-demo</code></p>
+    </form>
+  </section>
+
+  <div id="app" class="shell" hidden>
+    <nav class="side">
+      <div class="store-name"><b id="store-name"></b><span id="store-area"></span></div>
+      <a href="#today" data-view="today"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" /></svg>Today</a>
+      <a href="#inventory" data-view="inventory"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z" /><path d="M3 7v10l9 4 9-4V7" /><path d="M12 11v10" /></svg>Inventory</a>
+      <a href="#alerts" data-view="alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>Alerts <span id="alert-count" class="count"></span></a>
+      <a href="#settings" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" /></svg>Settings</a>
+      <div class="foot" id="side-foot"></div>
+    </nav>
+    <main id="page" class="page"></main>
+  </div>
+
+  <script type="module" src="js/owner.js"></script>
+</body>
+</html>

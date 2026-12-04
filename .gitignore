@@ -1,2 +1,18 @@
+# Local database and generated demo snapshot
+*.db
+web/demo/
+
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
 .venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets, editors, OS
+.env
+.vscode/
+.idea/
+.DS_Store
